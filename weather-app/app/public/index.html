@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    
+    <title>Weather App</title>
+  </head>
+  <body>
+    <!--header-->
+    <div class="fk">
+      <div class="forcast">
+        <h4>forcast now  
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="icon bi bi-cloudy-fill" viewBox="0 0 16 16">
+        <path d="M13.405 7.027a5.001 5.001 0 0 0-9.499-1.004A3.5 3.5 0 1 0 3.5 13H13a3 3 0 0 0 .405-5.973"/>
+        </svg></h4>
+      </div>
+            <h1 class="headr">Weather App</h1>
+      <div class="text-overlay"></div>
+    </div>
+    <!--body-->
+    <div class="weather">
+    <form
+      id="weatherForm"
+      onsubmit="
+        event.preventDefault();
+        getweather();
+      "
+    >
+      <input type="text" id="city" placeholder="Enter city name" required />
+      <button type="submit">Get Weather</button>
+    </form>
+   
+    </div>
+     <h3 class="date" id="date-time"></h3>
+     <p id="result"></p>
+    <h1 class="pos" id = "city-name"></h1>
+    <div class="mm">
+    <img id="icon" src="default.png" alt="weather icon" width="20%">
+   
+     <h1 class="gk" id = "temperature"></h1>
+    
+    <h2 class="ym" id="condition"></h2>
+
+    </div>
+     <div  class="con" >
+     <h3 id="wind"></h3>
+     <h3 id="humidity"></h3>
+     <h3 id="precipitation"></h3>
+     <h3 id="rainChance"></h3>
+     </div>
+
+     <!--footer-->
+     <div class="kl">
+     <footer>
+      <div class="waves">
+        <div class="wave" id="wave1"></div>
+        <div class="wave" id="wave2"></div>
+        <div class="wave" id="wave3"></div>
+        <div class="wave" id="wave4"></div>
+      </div>
+      <ul class="social_icon">
+        <li><a href="https://web.facebook.com/kamohelo.ntshala"><ion-icon name="logo-facebook"></ion-icon></a></li>
+        <li><a href="#"><ion-icon name="logo-twitter"></ion-icon></a></li>
+        <li><a href="https://www.linkedin.com/in/danny-kamohelo-ntshala-86656b2aa/"><ion-icon name="logo-linkedin"></ion-icon></a></li>
+        <li><a href="https://www.instagram.com/kamontshala/"><ion-icon name="logo-instagram"></ion-icon></a></li>
+      </ul>
+
+      <ul class="menu">
+        <li><a href="https://kamo9910.github.io/Updated_Portfolio/">Home</a></li>
+        <li><a href="https://kamo9910.github.io/Updated_Portfolio/About.html">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Team</a></li>
+        <li><a href="https://kamo9910.github.io/Updated_Portfolio/Contact.html">Contact</a></li>
+      </ul>
+      <p class="copyright"> NTSHALA EMPIRE</p>
+    </footer>
+    </div>
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+      <!--script-->
+    
+    <script>
+      async function getweather() {
+      const city = document.getElementById("city").value;
+      try {
+        const response = await fetch(`/weather?city=${city}`);
+        const data = await response.json();
+        const condition = data.condition.toLowerCase();
+        document.getElementById("city-name").innerText = data.city;
+        document.getElementById("city").value = "";
+        document.getElementById("temperature").innerText = `${data.temperature}°C`;
+        document.getElementById("wind").innerText = `Wind: ${data.wind} m/s`;
+        document.getElementById("humidity").innerText = `Humidity: ${data.humidity}%`;
+        document.getElementById("precipitation").innerText = `Precipitation: ${data.precipitation} mm/h`;
+        document.getElementById("rainChance").innerText = `Rain Chance: ${data.rainChance}`;
+        document.getElementById("condition").innerText = `Condition: ${data.condition}`;
+
+        const now = new Date();
+        const hour = now.getHours();
+        const isNight = hour >= 18 || hour < 6; // 6pm-6am
+            
+
+        const weatherIcons = {
+          "clear sky": "clear-sky.png",
+          "broken clouds": "cloudy.png",
+          "few clouds": "partly-cloudy.png",
+          "scattered clouds": "cloudy.png",
+          "shower rain": "rains.png",
+          "rain": "rains.png",
+          "thunderstorm": "thunderstorm.png",
+          "snow": "snows.png",
+          "light rain": "rains.png",
+          "light snow": "snows.png",
+          "overcast clouds": "cloudy.png",
+          "heavy intensity rain": "rains.png",
+          "moderate snow": "snows.png",
+          "heavy snow": "snows.png",
+          "moderate rain": "rains.png",
+          "clear sky moon": "clear-sky-moon.png",
+          "cloudy moon": "cloudy-sky-moon.png",
+          "scattered clouds moon": "cloudy-sky-moon.png",
+          "broken clouds moon": "cloudy-sky-moon.png",
+          "overcast clouds moon": "cloudy-sky-moon.png",
+          "few clouds": "cloudy.png",
+          "few clouds moon": "cloudy-sky-moon.png"
+        };
+        const nightCondition = isNight ? " moon" : "";
+        const icon = weatherIcons[condition + nightCondition] || weatherIcons[condition];
+        document.getElementById('icon').src = icon;} catch (error) {
+        console.error("Error fetching weather data:", error);
+        document.getElementById("result").innerText =
+          "Could not retrieve weather data. Please try again.";
+      }
+      
+     
+
+    }
+
+      const images = [{'url': 'lighting.gif', 'text': 'Thunderstorm '}, {'url': 'rain.gif', 'text': 'Rain'}, {'url': 'snow.gif', 'text': 'Snow'}, {'url': 'open-sky.jpg', 'text': 'Clear Sky'}, {'url': 'wind.gif', 'text': 'Windy'}];
+      const container = document.querySelector('.fk');
+      const textOverlay = document.querySelector('.text-overlay');
+
+      let i = 0;
+
+      setInterval(() => {
+        const img = images[i];
+        container.style.backgroundImage = `url(${img.url})`;
+        textOverlay.textContent = img.text;
+        i = (i + 1) % images.length;
+        }, 4000);
+
+        const now = new Date();
+        const dateTime = now.toLocaleString('en-ZA', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: 'numeric'
+        });
+        console.log(dateTime);
+        document.getElementById('date-time').textContent = dateTime;
+       
+
+        
+
+
+    </script>
+  </body>
+</html>
